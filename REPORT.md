@@ -82,7 +82,11 @@
 - **y03 התהפך מ"עבר" ל"נכשל"**. העובדה החיונית "האחריות עוברת לבעלים הבאים" מופיעה בתשובה מילה במילה, אבל השופט סימן `PARTIAL`. זו טעות שופט, כמו L24, ולכן היא מופיעה כ־false ב־baseline. אבל אילו v3 הייתה מגיעה אחרי baseline שבו y03 עבר, השער היה חוסם אותה. זה המחיר של "חוסר בתוצאה הוא כישלון": לפעמים חוסמים בגלל רעש של השופט, ואז בודקים ידנית.
 - **מה עוד לא תוקן:** c03 (הסוכן לא מוצא את החלק של הבנזין, כי השאלה לא מופרדת בפסיק), ו־m09 (על הטווח בחורף הוא עונה ב־420 ק״מ לפי WLTP, במקום לכתוב שאין מקור רשמי לטווח בחורף).
 
-**קישור ציבורי להשוואת הריצות ב־Langfuse:** ______ (Datasets ← `research/ofek-regression` ← לבחור את `prompt-v2` ו־`prompt-v3` ← Compare ← להעתיק את הקישור)
+**קישורים להשוואת הריצות ב־Langfuse** (dataset `research/ofek-regression`, 30 פריטים):
+- prompt-v1: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=024e98269fee6439
+- prompt-v2: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=67028106df09520e
+- prompt-v3: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=0cc544bd694d943f
+- ההשוואה עצמה: פותחים את הקישור של v2, ומוסיפים את v3 להשוואה במסך התוצאות. צילום המסך: `langfuse-compare.png`.
 
 ## חלק 5 (אתגר): השער
 
@@ -94,8 +98,9 @@
 - v3 בלי הכלל "כתבי במפורש מה לא מצאת" (זה השינוי ב־PR השני): **נחסם** בחמישה כללים. `no_fabrication` ירד ל־0.000, `citations_fetched` ל־0.833, `must_not_say` ל־0.900 ו־`groundedness` ל־0.772, ויש רגרסיה ב־m08, u01, u02, u03 ו־u04: כל השאלות בלי מקור, חוץ מ־m09 שנכשלה כבר קודם. (בדקתי את זה על הענף עצמו, `python gate.py`.)
 
 **ב־GitHub:**
-- PR שעבר (`ACTIVE = "v3"`): ______
-- PR שנחסם (מחיקת הכלל "מה לא מצאת"): ______
+- PR שעבר (`ACTIVE = "v3"`): https://github.com/yael-448/lesson-04-research-evals/pull/1 ✅
+- PR שנחסם (מחיקת הכלל "מה לא מצאת"): https://github.com/yael-448/lesson-04-research-evals/pull/2 ❌
+  ה־Action כתב ב־PR הזה הערה: `RegressionError: citations_fetched: 0.833 < 0.98; no_fabrication: 0.000 < 0.8; must_not_say: 0.900 < 0.95; groundedness: 0.772 < 0.8; baseline: No regression: passed in v3 and now fail: m08, u01, u02, u03, u04`
 - צילום של ההערה ב־PR החסום: `pr-blocked-comment.png` (קובץ תמונה בהגשה)
 
 **איזה כלל חסם, ולמה זה נכון שהוא חסם?** חסמו כמה כללים יחד, והחשוב שבהם הוא `no_fabrication` (ירד מ־0.833 ל־0.000). בלי ההוראה לכתוב מה לא נמצא, הסוכן לא שותק כשאין מקור. הוא לוקח את הקטע שנראה הכי טוב מתוצאות החיפוש ומצטט אותו. למשל, ב־u01 הוא ענה "60 אלף ש״ח" מהפורום, וב־u02 ענה "2026" מהאתר הפרסומי. זה גם מסביר את הירידה ב־`citations_fetched`: הקטע הגיע מתוצאות החיפוש, מדף שהסוכן לא פתח. מנהל שמקבל תשובה כזו יחליט על סמך שמועה, ולכן זה בדיוק השינוי שהשער צריך לעצור. הכלל "אין רגרסיה" מוסיף את הרשימה המדויקת של המשימות שנשברו, ומי שקורא את ההערה ב־PR יודע מאיפה להתחיל.
