@@ -32,7 +32,7 @@ PROMPTS = {
     "v3": V3,   # v2 + current documents only + every part of a multi-part question
 }
 
-ACTIVE = "v1"
+ACTIVE = "v3"
 
 
 def system_prompt(version: str) -> str:
