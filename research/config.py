@@ -3,6 +3,14 @@ already set in the terminal."""
 import os
 from pathlib import Path
 
+try:
+    # Use the operating system's certificate store (needed behind a filtering proxy on Windows with Python 3.13+,
+    # whose strict checks reject the proxy's CA). Optional: CI does not install it and is unaffected.
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
