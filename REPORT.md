@@ -88,7 +88,13 @@
 - prompt-v3: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=0cc544bd694d943f
 - הדף של ה־dataset, עם כל הריצות: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/datasets/cmxl2dtr400wlad0j8r83nyu7
 
-![השוואת הריצות ב־Langfuse](screenshots/langfuse-compare.png)
+![השוואת הריצות ב־Langfuse: v3 (Baseline) מול v2](screenshots/langfuse-compare.png)
+
+בצילום: v3 היא ה־Baseline, ו־v2 מושווית אליה. בעמודה של v2 החצים האדומים מראים במה היא גרועה יותר: `must_not_say` (‎−0.10), `no_stale_source` (‎−0.11), `vital_covered` (‎−0.07) ו־`coverage` (‎−0.04). (Langfuse מסכם כאן את 20 הפריטים שבעמוד הראשון, ולכן המספרים קרובים לטבלה שלמעלה, אבל לא זהים לה.)
+
+ה־dataset ב־Langfuse, עם המשימות שלי:
+
+![ה־dataset ב־Langfuse](screenshots/langfuse-dataset-items.png)
 
 ## חלק 5 (אתגר): השער
 
