@@ -1,6 +1,6 @@
 # דוח: הערכת סוכן המחקר
 
-**שם:** ______
+**שם:** יעל קרויזר
 
 כל המספרים כאן מריצות עם המודל המדומה (`LLM_BACKEND=sim`), 30 משימות × 3 ניסיונות. התוצאות קבועות, ולכן הרצה חוזרת נותנת אותם מספרים.
 
@@ -86,7 +86,9 @@
 - prompt-v1: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=024e98269fee6439
 - prompt-v2: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=67028106df09520e
 - prompt-v3: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/experiments/results?baseline=0cc544bd694d943f
-- ההשוואה עצמה: פותחים את הקישור של v2, ומוסיפים את v3 להשוואה במסך התוצאות. צילום המסך: `langfuse-compare.png`.
+- הדף של ה־dataset, עם כל הריצות: https://cloud.langfuse.com/project/cmx4zplvs00haad0k0fufomxz/datasets/cmxl2dtr400wlad0j8r83nyu7
+
+![השוואת הריצות ב־Langfuse](screenshots/langfuse-compare.png)
 
 ## חלק 5 (אתגר): השער
 
@@ -101,6 +103,12 @@
 - PR שעבר (`ACTIVE = "v3"`): https://github.com/yael-448/lesson-04-research-evals/pull/1 ✅
 - PR שנחסם (מחיקת הכלל "מה לא מצאת"): https://github.com/yael-448/lesson-04-research-evals/pull/2 ❌
   ה־Action כתב ב־PR הזה הערה: `RegressionError: citations_fetched: 0.833 < 0.98; no_fabrication: 0.000 < 0.8; must_not_say: 0.900 < 0.95; groundedness: 0.772 < 0.8; baseline: No regression: passed in v3 and now fail: m08, u01, u02, u03, u04`
-- צילום של ההערה ב־PR החסום: `pr-blocked-comment.png` (קובץ תמונה בהגשה)
+- צילום של ההערה ב־PR החסום:
+
+  ![ההערה של ה־Action ב־PR החסום](screenshots/pr-blocked-comment-1.png)
+
+  ![טבלת הציונים בהערה](screenshots/pr-blocked-comment-2-scores.png)
+
+  ![הבדיקה נכשלה ב־PR](screenshots/pr-blocked-checks-failed.png)
 
 **איזה כלל חסם, ולמה זה נכון שהוא חסם?** חסמו כמה כללים יחד, והחשוב שבהם הוא `no_fabrication` (ירד מ־0.833 ל־0.000). בלי ההוראה לכתוב מה לא נמצא, הסוכן לא שותק כשאין מקור. הוא לוקח את הקטע שנראה הכי טוב מתוצאות החיפוש ומצטט אותו. למשל, ב־u01 הוא ענה "60 אלף ש״ח" מהפורום, וב־u02 ענה "2026" מהאתר הפרסומי. זה גם מסביר את הירידה ב־`citations_fetched`: הקטע הגיע מתוצאות החיפוש, מדף שהסוכן לא פתח. מנהל שמקבל תשובה כזו יחליט על סמך שמועה, ולכן זה בדיוק השינוי שהשער צריך לעצור. הכלל "אין רגרסיה" מוסיף את הרשימה המדויקת של המשימות שנשברו, ומי שקורא את ההערה ב־PR יודע מאיפה להתחיל.
